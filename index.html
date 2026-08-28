@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хогвартс: Магия Слова — Сложные предложения и однородные члены</title>
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/cinzel-decorative@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/cinzel-decorative@latest/latin-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/eb-garamond@latest/cyrillic-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/eb-garamond@latest/cyrillic-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/eb-garamond@latest/cyrillic-400-italic.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/eb-garamond@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/merriweather@latest/cyrillic-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/merriweather@latest/cyrillic-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/pt-serif@latest/cyrillic-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/pt-serif@latest/cyrillic-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/pt-serif@latest/cyrillic-400-italic.css" rel="stylesheet">
+<style>
+:root{
+  --h-primary:#5b4423; --h-secondary:#c9a959; --h-accent:#EEBA30; --h-ink:#f7ecd2;
+  --parch:#f0e3c0; --parch2:#e2cfa0; --ink:#2b2015;
+  --font-head:'Cinzel Decorative','EB Garamond',serif;
+  --font-body:'EB Garamond',Georgia,serif;
+  --font-dlg:'Merriweather',Georgia,serif;
+  --font-theory:'PT Serif',Georgia,serif;
+}
+body[data-house="gryffindor"]{--h-primary:#740001;--h-secondary:#D3A625;--h-accent:#EEBA30;--h-ink:#f7ecd2;}
+body[data-house="slytherin"]{--h-primary:#1A472A;--h-secondary:#AAAAAA;--h-accent:#5D5D5D;--h-ink:#f7ecd2;}
+body[data-house="ravenclaw"]{--h-primary:#0E1A40;--h-secondary:#946B2D;--h-accent:#222F5B;--h-ink:#f7ecd2;}
+body[data-house="hufflepuff"]{--h-primary:#ECB939;--h-secondary:#372e29;--h-accent:#F0C75E;--h-ink:#372e29;}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{font-family:var(--font-body);color:var(--ink);background:#171008;overflow:hidden;font-size:18px;}
+button{font-family:inherit;cursor:pointer;}
+img{user-select:none;-webkit-user-drag:none;}
+
+.screen{position:fixed;inset:0;opacity:0;pointer-events:none;transform:scale(1.015);transition:opacity .55s ease,transform .55s ease;overflow:hidden;}
+.screen.active{opacity:1;pointer-events:auto;transform:none;}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.92);}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(8,5,2,.62) 100%);}
+.content{position:relative;z-index:2;height:100%;overflow-y:auto;padding:1.2rem 1rem 9.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.content::-webkit-scrollbar{width:10px;}
+.content::-webkit-scrollbar-thumb{background:#8a6f43;border-radius:6px;}
+
+.parch{background:linear-gradient(175deg,var(--parch),var(--parch2));border:1px solid #b49b6c;border-radius:10px;
+  box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 0 40px rgba(140,110,60,.25);position:relative;}
+.parch::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0 0.18 0 0 0 0.08 0"/></filter><rect width="180" height="180" filter="url(%23n)"/></svg>');}
+
+h1,h2,h3,.head{font-family:var(--font-head);font-weight:700;letter-spacing:.03em;}
+.dlg{font-family:var(--font-dlg);}
+
+.btn{min-height:46px;padding:.65rem 1.5rem;border-radius:9px;border:2px solid var(--h-secondary);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--h-primary) 82%,#fff 8%),var(--h-primary));
+  color:var(--h-ink);font-family:var(--font-head);font-size:1rem;letter-spacing:.04em;
+  box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .2s,box-shadow .3s,filter .3s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,0,0,.5),0 0 14px var(--h-accent);}
+.btn:active{transform:translateY(0);}
+.btn[hidden]{display:none;}
+.pulse{animation:pulseBtn 1.7s infinite;}
+@keyframes pulseBtn{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 0 rgba(238,186,48,.55);}50%{box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 14px rgba(238,186,48,0);}}
+
+@keyframes shake{0%,100%{transform:translateX(0);}15%{transform:translateX(-9px);}30%{transform:translateX(8px);}45%{transform:translateX(-7px);}60%{transform:translateX(6px);}75%{transform:translateX(-4px);}90%{transform:translateX(3px);}}
+.shake{animation:shake .5s ease;}
+@keyframes glow{0%,100%{box-shadow:0 0 6px 2px var(--h-accent);}50%{box-shadow:0 0 22px 8px var(--h-accent);}}
+.glow{animation:glow 1.2s ease 1;}
+@keyframes flicker{0%,100%{opacity:1;transform:translateX(-50%) scale(1);}25%{opacity:.75;transform:translateX(-52%) scale(.92);}55%{opacity:.95;transform:translateX(-48%) scale(1.06);}80%{opacity:.8;transform:translateX(-50%) scale(.96);}}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(-1.5deg);}30%{transform:translate(14px,-22px) rotate(1.5deg);}65%{transform:translate(-12px,-8px) rotate(-1deg);}}
+@keyframes letterO{from{opacity:0;transform:translate(-50%,8px) scale(.4);}to{opacity:1;transform:translate(-50%,0) scale(1);}}
+@keyframes sparkFall{from{transform:translateY(-4vh);opacity:1;}to{transform:translateY(110vh);opacity:.15;}}
+@keyframes popIn{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:scale(1);}}
+@keyframes standUp{from{transform:translateY(46px);}to{transform:translateY(0);}}
+
+.candle{position:absolute;width:6px;height:26px;background:linear-gradient(#f8f1dd,#d6c497);border-radius:3px;z-index:1;filter:drop-shadow(0 0 4px rgba(247,183,51,.5));}
+.candle .flame{position:absolute;top:-13px;left:50%;width:10px;height:15px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 78%,#fff7cf,#f7b733 62%,rgba(247,183,51,0));filter:drop-shadow(0 0 7px #f7b733);animation:flicker 2.6s infinite;}
+
+#hud{position:fixed;inset:0;pointer-events:none;z-index:40;}
+#hud[hidden]{display:none;}
+#scoreChip{position:absolute;top:12px;right:14px;pointer-events:auto;padding:.45rem 1rem;border-radius:30px;
+  font-family:var(--font-head);font-size:1rem;color:#3a2c14;display:flex;gap:.4rem;align-items:center;}
+#scoreChip b{font-size:1.15rem;color:var(--h-primary);transition:color .6s;}
+#scoreChip b.pop{animation:popIn .35s ease;}
+#progress{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:6px;pointer-events:auto;}
+.pstep{display:flex;align-items:center;gap:6px;padding:.32rem .7rem;border-radius:20px;background:rgba(240,227,192,.85);
+  border:1px solid #b49b6c;color:#6b5836;font-size:.82rem;font-family:var(--font-head);transition:all .5s;}
+.pstep svg{width:16px;height:16px;fill:currentColor;}
+.pstep.active{background:var(--h-primary);color:var(--h-ink);border-color:var(--h-secondary);box-shadow:0 0 10px var(--h-accent);}
+.pstep.done{background:#2e5d34;color:#eaf5d8;border-color:#7ba05b;}
+.pline{width:16px;height:2px;background:#b49b6c;}
+#portraitFrame{position:absolute;right:14px;bottom:14px;width:92px;height:92px;border-radius:50%;pointer-events:auto;
+  background:radial-gradient(circle at 50% 42%,#efe0ba 0%,#d9c294 62%,#b99a67 100%);
+  box-shadow:0 4px 16px rgba(0,0,0,.55),inset 0 0 0 3px #8a6f43;padding:6px;}
+#portraitFrame img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;}
+#dialog{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;width:min(720px,calc(100vw - 200px));
+  padding:1rem 1.4rem .9rem;pointer-events:auto;animation:popIn .3s ease;}
+#dialog::before,#dialog::after{content:"";position:absolute;left:-8px;right:-8px;height:14px;border-radius:8px;
+  background:linear-gradient(90deg,#8a6f43,#c9ab77 20%,#c9ab77 80%,#8a6f43);box-shadow:0 3px 8px rgba(0,0,0,.4);}
+#dialog::before{top:-9px;} #dialog::after{bottom:-9px;}
+#dlgSpeaker{font-family:var(--font-head);font-size:.85rem;color:var(--h-primary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem;transition:color .6s;}
+#dlgText{font-family:var(--font-dlg);font-size:.95rem;line-height:1.55;color:#33270f;min-height:2.6em;}
+
+#scr-title .content{justify-content:center;padding-bottom:2rem;background:linear-gradient(180deg,rgba(10,7,3,.25),rgba(10,7,3,.72));}
+.titleCard{max-width:760px;text-align:center;padding:2.2rem 2rem 2rem;}
+.titleCard h1{font-size:clamp(1.5rem,4.6vw,2.9rem);color:#5a3d10;text-shadow:0 1px 0 #fff8;}
+.titleCard .sub{font-family:var(--font-dlg);font-size:clamp(.95rem,2vw,1.15rem);margin:.9rem 0 1.4rem;color:#4a3a1d;}
+.titleCard .grade{font-size:.85rem;color:#6b5836;margin-top:1rem;font-style:italic;}
+.titleEmblem{width:110px;margin:0 auto 1rem;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));animation:popIn .8s ease;}
+
+#scr-trial{background:#241a0e;}
+#scr-trial .bg{background:radial-gradient(ellipse at 50% 0%,#3d2c17,#1c1309 70%);}
+.tpart{display:none;width:min(880px,96%);}
+.tpart.active{display:flex;flex-direction:column;gap:1rem;animation:popIn .45s ease;}
+.theoryScroll{max-height:56vh;overflow-y:auto;padding:1.5rem 1.8rem;line-height:1.75;
+  font-family:var(--font-theory);font-size:1.08rem;color:#241a0c;}
+.theoryScroll h2{text-align:center;color:#5a3d10;margin-bottom:.8rem;font-size:1.5rem;font-family:var(--font-head);}
+.theoryScroll h3{margin:1rem 0 .45rem;font-size:1.15rem;color:#7a4d12;font-family:var(--font-theory);font-weight:700;}
+.theoryScroll p{margin:.4rem 0;}
+.theoryScroll .ex{border-left:3px solid #b49b6c;background:rgba(255,250,230,.55);padding:.35rem .8rem;margin:.4rem 0;border-radius:0 6px 6px 0;font-style:italic;}
+.theoryScroll ul{margin:.3rem 0 .3rem 1.2rem;}
+.theoryScroll .rule{margin:.25rem 0;}
+.dndWrap{padding:1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.dndPool{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;min-height:64px;}
+.dndCard{padding:.6rem .9rem;border-radius:8px;border:2px dashed #8a6f43;background:rgba(255,250,232,.75);
+  font-family:var(--font-dlg);font-size:.9rem;cursor:grab;transition:all .25s;max-width:270px;text-align:center;}
+.dndCard:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.25);}
+.dndCard.sel{border-style:solid;border-color:var(--h-primary);box-shadow:0 0 10px var(--h-accent);}
+.dndZones{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;}
+.dndZone{padding:.8rem;border-radius:10px;border:2px solid #b49b6c;background:rgba(233,217,175,.6);min-height:130px;transition:all .3s;}
+.dndZone h4{font-family:var(--font-head);text-align:center;color:#5a3d10;margin-bottom:.6rem;font-size:.98rem;}
+.dropSlot{min-height:58px;border:2px dashed rgba(138,111,67,.5);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:.3rem;}
+.dndZone.over{background:rgba(238,186,48,.25);}
+.dndZone.good{border-color:#4c7a3d;background:rgba(120,180,90,.25);}
+.dndZone.badZ{border-color:#a33;background:rgba(190,70,50,.18);}
+.rulesWrap{padding:1.2rem;display:flex;flex-direction:column;gap:.55rem;}
+.ruleRow{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .8rem;border-radius:8px;background:rgba(255,250,232,.6);border:1px solid transparent;cursor:pointer;font-family:var(--font-dlg);font-size:.93rem;transition:all .3s;}
+.ruleRow:hover{background:rgba(255,250,232,.95);}
+.ruleRow input{width:22px;height:22px;accent-color:var(--h-primary);flex:none;cursor:pointer;margin-top:1px;}
+.ruleRow.bad{border-color:#a33;background:rgba(190,70,50,.15);}
+.trialBtns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+
+#hallTint{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,background .6s ease;pointer-events:none;z-index:1;}
+#crestGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.4rem;width:min(900px,95%);margin-top:2.5rem;}
+.crest{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:.6rem;transition:transform .35s;}
+.crest .frame{width:min(170px,38vw);aspect-ratio:1;border-radius:50%;padding:8px;
+  background:radial-gradient(circle at 50% 40%,#efe0ba,#d3ba8a 70%,#b3946a);}
+.crest img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 5px 16px rgba(0,0,0,.55);transition:box-shadow .4s;}
+.crest span{font-family:var(--font-head);color:#f0e3c0;font-size:1.05rem;text-shadow:0 2px 6px #000;letter-spacing:.06em;}
+.crest:hover{transform:translateY(-6px) scale(1.04);}
+.crest:hover img{box-shadow:0 8px 22px rgba(0,0,0,.6),0 0 18px var(--h-accent);}
+.hallTitle{color:#f5e9c8;text-shadow:0 2px 10px #000;margin-top:3.2rem;font-size:clamp(1.2rem,3.4vw,2rem);text-align:center;}
+
+.actHead{padding:.7rem 1.6rem;text-align:center;color:#4a3413;margin-top:2.6rem;}
+.actHead h2{font-size:clamp(1.05rem,2.6vw,1.5rem);}
+.actHead p{font-family:var(--font-dlg);font-size:.92rem;margin-top:.3rem;}
+.booksDeco{position:absolute;left:14px;bottom:120px;width:110px;opacity:.9;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:1;}
+#libCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem;width:min(980px,97%);}
+.libCard{padding:.9rem 1rem;border-radius:10px;border:2px solid #b49b6c;background:linear-gradient(170deg,#f3e7c6,#e6d3a6);
+  display:flex;gap:.7rem;align-items:flex-start;text-align:left;font-family:var(--font-dlg);font-size:.95rem;line-height:1.45;
+  transition:all .3s;box-shadow:0 3px 10px rgba(0,0,0,.35);min-height:46px;}
+.libCard .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--h-primary);color:var(--h-ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:.85rem;transition:all .5s;}
+.libCard:hover{transform:translateY(-3px);}
+.libCard.selected{border-color:var(--h-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--h-accent) 55%,transparent),0 5px 14px rgba(0,0,0,.4);transform:translateY(-3px);}
+.libCard.good{border-color:#4c7a3d;box-shadow:0 0 0 3px rgba(110,170,80,.5);}
+.libCard.bad{border-color:#a33;box-shadow:0 0 0 3px rgba(190,70,50,.45);}
+.libCard.locked{pointer-events:none;opacity:.92;}
+
+.legend{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;padding:.5rem 1rem;font-size:.85rem;font-family:var(--font-dlg);color:#4a3413;}
+.legend .chip{display:flex;align-items:center;gap:.45rem;}
+.legend .w{background:#fff8e2;border:1px solid #b49b6c;border-radius:6px;padding:0 .5rem;position:relative;}
+.legend .w b{color:#8a5a10;}
+.legend .c{color:#c0392b;font-weight:700;font-size:1.1rem;}
+#sentWrap{display:flex;flex-direction:column;gap:.9rem;width:min(980px,97%);}
+.sent{padding:.9rem 1.1rem 1.1rem;border-radius:10px;border:2px solid #b49b6c;background:rgba(246,236,208,.92);
+  display:flex;flex-wrap:wrap;gap:.15rem .3rem;align-items:flex-end;font-size:1.06rem;line-height:1.9;transition:all .4s;box-shadow:0 3px 10px rgba(0,0,0,.35);}
+.sent .snum{flex-basis:100%;font-family:var(--font-head);font-size:.78rem;color:#8a6f43;letter-spacing:.1em;}
+.word{position:relative;padding:0 .12rem;border-radius:5px;cursor:pointer;transition:background .25s;}
+.word:hover{background:rgba(238,186,48,.3);}
+.word.marked{background:rgba(238,186,48,.42);box-shadow:inset 0 -2px 0 var(--h-accent);}
+.word .markO{position:absolute;left:50%;top:-1.05em;transform:translateX(-50%);font-weight:700;color:#8a5a10;font-size:.85em;animation:letterO .35s ease;text-shadow:0 0 6px var(--h-accent);}
+.word.bad,.gap.bad{outline:2px solid #c0392b;outline-offset:1px;background:rgba(190,70,50,.18);}
+.gap{width:20px;min-height:34px;border:none;background:transparent;position:relative;cursor:pointer;border-radius:5px;}
+.gap::after{content:"·";position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);color:rgba(120,95,50,.45);font-size:1.2rem;transition:all .2s;}
+.gap:hover{background:rgba(192,57,43,.12);}
+.gap.on::after{content:",";color:#c0392b;font-weight:700;font-size:1.5rem;text-shadow:0 0 6px rgba(192,57,43,.5);}
+.sent.done{border-color:#4c7a3d;background:rgba(214,232,196,.92);pointer-events:none;}
+.sent.err{animation:shake .5s ease;}
+
+#potScene{position:absolute;inset:0;z-index:2;cursor:none;touch-action:none;}
+#potionHint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;
+  padding:.5rem 1.2rem;font-family:var(--font-dlg);font-size:.9rem;color:#4a3413;text-align:center;max-width:92vw;}
+#wand{position:absolute;left:0;top:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .3s;
+  filter:drop-shadow(0 0 12px rgba(247,216,120,.75));}
+.slot{position:absolute;width:min(118px,22vw);height:min(118px,22vw);border-radius:50%;border:2px solid rgba(238,186,48,0);
+  background:rgba(20,14,8,.3);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s,box-shadow .3s,border-color .3s;padding:5px;z-index:3;}
+.slot img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 3px 12px rgba(0,0,0,.5);}
+.slot .qmark{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:2rem;color:#cbb27e;background:rgba(60,45,25,.6);border-radius:50%;}
+.slot.lit{pointer-events:auto;}
+.slot.revealed{pointer-events:auto;border-color:rgba(238,186,48,.8);box-shadow:0 0 16px rgba(238,186,48,.5);}
+.slot.lit:hover,.slot.revealed:hover{transform:scale(1.1);box-shadow:0 0 22px rgba(238,186,48,.75);opacity:1 !important;}
+.slot.collected{opacity:0 !important;pointer-events:none !important;transform:scale(.3);}
+#recipe{position:absolute;right:12px;bottom:118px;width:225px;padding:.8rem .9rem;z-index:4;}
+#recipe h4{font-family:var(--font-head);font-size:.9rem;color:#5a3d10;text-align:center;margin-bottom:.4rem;}
+#recipe li{list-style:none;font-family:var(--font-dlg);font-size:.83rem;padding:.18rem 0 .18rem 1.1rem;position:relative;color:#3a2c14;transition:all .4s;}
+#recipe li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--h-accent);box-shadow:0 0 5px var(--h-accent);}
+#recipe li.got{text-decoration:line-through;opacity:.5;}
+#btnPotExit{position:absolute;left:14px;bottom:14px;z-index:5;}
+
+#profFigure{width:min(240px,46vw);margin-top:4vh;animation:standUp 1.6s ease;}
+#profFigure img{width:100%;border-radius:14px 14px 60px 60px;box-shadow:0 8px 26px rgba(0,0,0,.6),0 0 22px rgba(238,186,48,.35);}
+#bridgeScroll{max-width:640px;padding:1.1rem 1.5rem;font-family:var(--font-dlg);font-size:.98rem;line-height:1.6;color:#33270f;text-align:center;}
+
+#ghostImg{position:absolute;left:3%;top:7%;width:min(340px,46vw);pointer-events:none;z-index:2;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 50%, #000 55%, transparent 82%);
+  mask-image:radial-gradient(ellipse 72% 66% at 50% 50%, #000 55%, transparent 82%);
+  filter:drop-shadow(0 0 22px rgba(160,200,255,.55));
+  animation:float 7s infinite ease-in-out;opacity:.95;}
+#taskBox{width:min(760px,96%);padding:1.2rem 1.4rem;margin-top:3rem;display:flex;flex-direction:column;gap:.8rem;}
+.taskHead{font-family:var(--font-head);color:#8a6f43;font-size:.85rem;letter-spacing:.12em;}
+.taskStart{font-family:var(--font-dlg);font-size:1.08rem;color:#33270f;background:rgba(255,250,232,.6);border-radius:8px;padding:.6rem .9rem;border-left:4px solid var(--h-accent);}
+.opts{display:flex;flex-direction:column;gap:.5rem;}
+.optBtn{text-align:left;padding:.6rem .9rem;border-radius:8px;border:2px solid #b49b6c;background:rgba(255,250,232,.8);font-family:var(--font-dlg);font-size:.93rem;transition:all .3s;min-height:44px;}
+.optBtn:hover:not(:disabled){transform:translateX(4px);border-color:var(--h-accent);}
+.optBtn.ok{border-color:#4c7a3d;background:rgba(120,180,90,.28);}
+.optBtn.bad{border-color:#a33;background:rgba(190,70,50,.16);opacity:.6;}
+.optBtn:disabled{cursor:default;}
+.compose{display:flex;flex-direction:column;gap:.6rem;}
+.compose p{font-size:.88rem;font-family:var(--font-dlg);color:#5a4423;}
+#tInput{width:100%;min-height:86px;border-radius:8px;border:2px solid #b49b6c;background:#fffbe9;padding:.6rem .8rem;font-family:var(--font-dlg);font-size:1rem;resize:vertical;color:#2b2015;}
+#tInput:focus{outline:none;border-color:var(--h-accent);box-shadow:0 0 10px rgba(238,186,48,.4);}
+#tFeedback{font-family:var(--font-dlg);font-size:.9rem;min-height:1.2em;}
+#tFeedback.ok{color:#2e6b34;} #tFeedback.bad{color:#a03028;}
+
+#scr-final .bg{filter:saturate(1.05) brightness(1.28);}
+#goldOverlay{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(245,200,106,.32),transparent 65%);pointer-events:none;}
+#sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+#sparks i{position:absolute;top:-3%;border-radius:50%;background:#f5c86a;box-shadow:0 0 9px #f5c86a;animation:sparkFall linear infinite;}
+.finalCard{max-width:700px;text-align:center;padding:1.8rem 1.6rem;margin-top:5vh;animation:popIn .8s ease;}
+.finalCard h1{font-size:clamp(1.6rem,4.5vw,2.6rem);color:#5a3d10;}
+.finalCard .lead{font-family:var(--font-dlg);font-size:1.1rem;margin:.7rem 0;color:#3a2c14;}
+#badgeRow{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0;}
+.badge{width:104px;padding:.7rem .4rem;border-radius:10px;border:2px solid var(--h-secondary);background:linear-gradient(180deg,var(--h-primary),color-mix(in srgb,var(--h-primary) 70%,#000));color:var(--h-ink);display:flex;flex-direction:column;align-items:center;gap:.4rem;animation:popIn .7s ease,glow 2.2s ease infinite;}
+.badge svg{width:30px;height:30px;fill:var(--h-accent);}
+.badge span{font-family:var(--font-head);font-size:.72rem;letter-spacing:.05em;text-align:center;}
+.badge:nth-child(2){animation-delay:.15s;} .badge:nth-child(3){animation-delay:.3s;} .badge:nth-child(4){animation-delay:.45s;}
+.finalCard .skills{font-family:var(--font-dlg);font-size:.95rem;line-height:1.6;color:#4a3a1d;margin:.6rem 0;}
+.finalCard .house{font-family:var(--font-head);font-size:1.15rem;color:var(--h-primary);margin:.5rem 0;transition:color .6s;}
+
+#modalBack{position:fixed;inset:0;background:rgba(5,3,1,.65);z-index:60;display:flex;align-items:center;justify-content:center;}
+#modalBack[hidden]{display:none;}
+#modal{width:min(560px,92vw);padding:1.4rem 1.5rem;animation:popIn .3s ease;text-align:center;}
+#modal h3{color:#5a3d10;margin-bottom:.7rem;font-size:1.2rem;}
+#modalBody{font-family:var(--font-dlg);font-size:.98rem;line-height:1.55;color:#33270f;margin-bottom:1rem;}
+#modalActions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70;}
+.pt{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:50%;pointer-events:none;box-shadow:0 0 9px currentColor;}
+
+@media (max-width:1024px){ .pstep span.lbl{display:none;} .pstep{padding:.35rem .55rem;} }
+@media (max-width:768px){
+  body{font-size:16px;}
+  .theoryScroll{font-size:1rem;padding:1.1rem 1.1rem;}
+  #dialog{width:calc(100vw - 24px);bottom:116px;}
+  #portraitFrame{width:74px;height:74px;}
+  #recipe{width:170px;bottom:100px;font-size:.9em;}
+  .slot{width:min(96px,24vw);height:min(96px,24vw);}
+  #crestGrid{gap:.9rem;}
+  .content{padding-bottom:12rem;}
+  #ghostImg{opacity:.6;width:200px;}
+  .booksDeco{display:none;}
+  #scoreChip{top:8px;right:8px;padding:.35rem .8rem;}
+  #progress{top:52px;left:8px;}
+  #potionHint{font-size:.78rem;top:8px;}
+}
+</style>
+</head>
+<body>
+
+<div id="hud" hidden>
+  <div id="progress" aria-label="Прогресс испытаний">
+    <div class="pstep" data-step="0"><svg viewBox="0 0 24 24"><path d="M4 4.5C6.7 3.2 9.8 3.4 12 5c2.2-1.6 5.3-1.8 8-.5v14.6c-2.7-1.3-5.8-1.1-8 .5-2.2-1.6-5.3-1.8-8-.5V4.5z"/></svg><span class="lbl">Библиотека</span></div>
+    <div class="pline"></div>
+    <div class="pstep" data-step="1"><svg viewBox="0 0 24 24"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3.5-2-5-.5 1-1.5 1.5-1.5 1.5C13.5 7 13 4 12 2z"/></svg><span class="lbl">Гостиная</span></div>
+    <div class="pline"></div>
+    <div class="pstep" data-step="2"><svg viewBox="0 0 24 24"><path d="M4 5h16v2h-1c0 7-2.6 12-7 12S5 14 5 7H4V5z"/></svg><span class="lbl">Зельеварение</span></div>
+    <div class="pline"></div>
+    <div class="pstep" data-step="3"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v11l2.5-2 2.5 2 2-2 2 2 2.5-2 2.5 2V10a7 7 0 0 0-7-7z"/></svg><span class="lbl">Призрак</span></div>
+  </div>
+  <div id="scoreChip" class="parch">Очки: <b id="scoreVal">0</b></div>
+  <div id="portraitFrame" title="Профессор"><img src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/17ea94920-d4d9-4fb1-bdfb-d497a5664a74.png" alt="Профессор"></div>
+  <div id="dialog" class="parch" hidden>
+    <div id="dlgSpeaker">Профессор</div>
+    <div id="dlgText" class="dlg"></div>
+  </div>
+</div>
+
+<section class="screen active" id="scr-title">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/15cb2d5a5-9951-48a5-845f-89c262660080.png')"></div>
+  <div class="vignette"></div>
+  <div class="content">
+    <div class="titleCard parch">
+      <img class="titleEmblem" src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/12d5dcad1-f245-4654-89e3-d42fb933339d.png" alt="">
+      <h1>Хогвартс: Магия Слова</h1>
+      <p class="sub">Сложные предложения и однородные члены<br>Образовательное испытание по русскому языку</p>
+      <button class="btn pulse" id="btnStart" type="button">Начать испытание</button>
+      <p class="grade">4 класс · Школа чародейства и волшебства</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scr-trial">
+  <div class="bg"></div><div class="vignette"></div>
+  <div class="content">
+    <div class="tpart active" id="trialPart1">
+      <div class="theoryScroll parch">
+        <h2>Испытание достойности</h2>
+        <p><b>Предложение</b> — это слово или несколько слов, которые выражают законченную мысль.</p>
+        <h3>1. Простое предложение — одна грамматическая основа</h3>
+        <div class="ex">«Наступила осень.» (одна основа: осень наступила)</div>
+        <div class="ex">«Дети играют во дворе.» (одна основа: дети играют)</div>
+        <div class="ex">«Светит яркое солнце.» (одна основа: солнце светит)</div>
+        <h3>2. Однородные члены предложения</h3>
+        <p>Отвечают на один вопрос, относятся к одному слову, произносятся с интонацией перечисления.</p>
+        <div class="ex">«В лесу растут берёзы, дубы и клёны.» (однородные подлежащие)</div>
+        <div class="ex">«Мальчик читал, рисовал и играл.» (однородные сказуемые)</div>
+        <div class="ex">«Мы гуляли в парке, в лесу и у реки.» (однородные обстоятельства)</div>
+        <h3>Пунктуация при однородных членах</h3>
+        <p class="rule">А, Б — запятая ставится без союзов.</p>
+        <p class="rule">А и Б — запятая НЕ ставится при одиночном И.</p>
+        <p class="rule">А и Б, и В, и Г — запятая ставится при повторяющемся И.</p>
+        <p class="rule">А, но Б / А, а Б — запятая перед НО и А.</p>
+        <h3>3. Сложное предложение</h3>
+        <p>Две и больше грамматических основ, соединяются союзами И, А, НО, КОГДА, ЧТО и др.</p>
+        <div class="ex">«Наступила весна, и прилетели птицы.»</div>
+        <div class="ex">«Мы пошли гулять, когда выглянуло солнце.»</div>
+        <div class="ex">«Мальчик хотел играть, но пошёл дождь.»</div>
+        <h3>Как отличить простое с однородными от сложного</h3>
+        <p class="rule"><b>Простое с однородными:</b> одна основа, союз И соединяет однородные члены (нет запятой). Пример: «Дети пели и танцевали.»</p>
+        <p class="rule"><b>Сложное:</b> две и больше основ, союз И соединяет части (есть запятая). Пример: «Дети пели, и зрители аплодировали.»</p>
+      </div>
+      <div class="trialBtns"><button class="btn" id="btnTheoryDone" type="button">Я прочитал теорию, переходим к заданиям</button></div>
+    </div>
+    <div class="tpart" id="trialPart2">
+      <div class="dndWrap parch">
+        <h2 style="text-align:center;color:#5a3d10;">Соедини определения</h2>
+        <p class="dlg" style="text-align:center;font-size:.9rem;">Перетащи карточку в нужную зону (или нажми на карточку, затем на зону).</p>
+        <div class="dndPool" id="dndPool">
+          <div class="dndCard" draggable="true" data-def="0" id="dc0">Предложение с одной грамматической основой</div>
+          <div class="dndCard" draggable="true" data-def="1" id="dc1">Предложение с двумя и более грамматическими основами</div>
+          <div class="dndCard" draggable="true" data-def="2" id="dc2">Члены предложения, отвечающие на один вопрос и относящиеся к одному слову</div>
+        </div>
+        <div class="dndZones">
+          <div class="dndZone" data-term="0"><h4>Простое предложение</h4><div class="dropSlot"></div></div>
+          <div class="dndZone" data-term="1"><h4>Сложное предложение</h4><div class="dropSlot"></div></div>
+          <div class="dndZone" data-term="2"><h4>Однородные члены</h4><div class="dropSlot"></div></div>
+        </div>
+        <div class="trialBtns">
+          <button class="btn" id="btnDndCheck" type="button">Проверить</button>
+          <button class="btn pulse" id="btnToPart3" type="button" hidden>Продолжить</button>
+        </div>
+      </div>
+    </div>
+    <div class="tpart" id="trialPart3">
+      <div class="rulesWrap parch">
+        <h2 style="text-align:center;color:#5a3d10;">Отметь верные правила</h2>
+        <label class="ruleRow"><input type="checkbox" data-c="1"><span>В простом предложении одна грамматическая основа</span></label>
+        <label class="ruleRow"><input type="checkbox" data-c="0"><span>При одиночном союзе И между однородными членами запятая ставится</span></label>
+        <label class="ruleRow"><input type="checkbox" data-c="1"><span>В бессоюзном сложном предложении запятая разделяет его части</span></label>
+        <label class="ruleRow"><input type="checkbox" data-c="0"><span>Однородные члены отвечают на разные вопросы</span></label>
+        <label class="ruleRow"><input type="checkbox" data-c="1"><span>В сложном предложении запятая ставится перед союзами А, НО, И</span></label>
+        <label class="ruleRow"><input type="checkbox" data-c="0"><span>Перед повторяющимся союзом И запятая не нужна</span></label>
+        <div class="trialBtns">
+          <button class="btn" id="btnRulesCheck" type="button">Проверить</button>
+          <button class="btn pulse" id="btnToHall" type="button" hidden>Отправиться в Большой зал</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scr-hall">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1440bca7b-9ba7-4709-9e01-b17df0560fc3.png')"></div>
+  <div id="hallTint"></div>
+  <div class="vignette"></div>
+  <div id="hallCandles"></div>
+  <div class="content">
+    <h2 class="hallTitle head">Большой зал. Распределяющая шляпа ждёт твоего выбора!</h2>
+    <div id="crestGrid">
+      <button class="crest" type="button" data-house="gryffindor"><span class="frame"><img src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/12d5dcad1-f245-4654-89e3-d42fb933339d.png" alt="Гриффиндор"></span><span>Гриффиндор</span></button>
+      <button class="crest" type="button" data-house="slytherin"><span class="frame"><img src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1bd4791b4-31b6-4319-a635-ced7be0f8113.png" alt="Слизерин"></span><span>Слизерин</span></button>
+      <button class="crest" type="button" data-house="ravenclaw"><span class="frame"><img src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1014b3c72-0d34-4504-8be2-fa1ce71087da.png" alt="Когтевран"></span><span>Когтевран</span></button>
+      <button class="crest" type="button" data-house="hufflepuff"><span class="frame"><img src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/18535379b-ae39-48df-8b16-758ff994a620.png" alt="Пуффендуй"></span><span>Пуффендуй</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scr-library">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/112086505-5a72-4390-9056-692979805362.png')"></div>
+  <div class="vignette"></div>
+  <img class="booksDeco" src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/17a149dc5-76a6-49ea-a963-552030552191.png" alt="">
+  <div class="content">
+    <div class="actHead parch"><h2>Библиотека Хогвартса</h2><p>Перед тобой 6 предложений. Выбери только сложные и нажми «Проверить».</p></div>
+    <div id="libCards"></div>
+    <div class="trialBtns">
+      <button class="btn" id="btnLibCheck" type="button">Проверить</button>
+      <button class="btn pulse" id="btnLibExit" type="button" hidden>Вернуться в гостиную</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scr-common">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1a2127088-f3d4-4157-9b5e-e9e1416db38a.png')"></div>
+  <div class="vignette"></div>
+  <div class="content">
+    <div class="actHead parch"><h2>Гостиная факультета</h2><p>Клик по слову — отметить однородный член (появится «О»). Клик между словами — поставить запятую.</p></div>
+    <div class="legend parch">
+      <span class="chip"><span class="w">слово<b style="position:absolute;top:-1em;left:50%;transform:translateX(-50%);">О</b></span> клик — однородный член</span>
+      <span class="chip"><span class="c">,</span> клик между словами — запятая</span>
+    </div>
+    <div id="sentWrap"></div>
+    <div class="trialBtns">
+      <button class="btn" id="btnCommonCheck" type="button">Проверить</button>
+      <button class="btn pulse" id="btnCommonExit" type="button" hidden>Перейти в класс зельеварения</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scr-potions">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1e9d23d81-0631-48ea-99b1-9ef377368e38.png')"></div>
+  <div class="vignette"></div>
+  <div id="potScene">
+    <div id="potionHint" class="parch">Возьми волшебную палочку: води ею по классу — и скрытые предметы проявятся. Собери 6 ингредиентов для зелья!</div>
+    <div id="recipe" class="parch"><h4>Рецепт зелья</h4><ul id="recipeList"></ul></div>
+    <button class="btn pulse" id="btnPotExit" type="button" hidden>Вернуться в гостиную</button>
+    <svg id="wand" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+      <defs>
+        <linearGradient id="wgrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#2e1c10"/><stop offset=".55" stop-color="#5d3a1e"/><stop offset="1" stop-color="#8a5a33"/>
+        </linearGradient>
+        <radialGradient id="tipG"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#f7d878"/><stop offset="1" stop-color="rgba(247,216,120,0)"/></radialGradient>
+      </defs>
+      <circle cx="68" cy="20" r="24" fill="url(#tipG)"/>
+      <line x1="18" y1="84" x2="66" y2="22" stroke="url(#wgrad)" stroke-width="9" stroke-linecap="round"/>
+      <line x1="20" y1="80" x2="64" y2="24" stroke="rgba(255,240,200,.28)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M68 6l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6z" fill="#fff6cf"/>
+    </svg>
+  </div>
+</section>
+
+<section class="screen" id="scr-bridge">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1a2127088-f3d4-4157-9b5e-e9e1416db38a.png')"></div>
+  <div class="vignette"></div>
+  <div class="content" style="justify-content:flex-start;">
+    <div id="profFigure"><img src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/17ea94920-d4d9-4fb1-bdfb-d497a5664a74.png" alt="Профессор"></div>
+    <div id="bridgeScroll" class="parch dlg">Ты собрал все ингредиенты и сварил мощное зелье «Грамматическая точность». Но теперь его нужно применить! В Запретной секции живёт старый призрак, который забыл все правила постановки запятых. Отправляйся к нему и помоги ему собрать предложения!</div>
+    <button class="btn pulse" id="btnToRestricted" type="button">Отправиться в Запретную секцию</button>
+  </div>
+</section>
+
+<section class="screen" id="scr-restricted">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1f6284bb0-3916-498f-bcac-f04626a22a4b.png')"></div>
+  <div class="vignette"></div>
+  <div id="restCandles"></div>
+  <img id="ghostImg" src="https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1d61c49ce-950a-4a75-9675-da9dd594f7b5.png" alt="Добрый призрак">
+  <div class="content">
+    <div id="taskBox" class="parch"></div>
+    <button class="btn pulse" id="btnFinish" type="button" hidden>Завершить испытание</button>
+  </div>
+</section>
+
+<section class="screen" id="scr-final">
+  <div class="bg" style="background-image:url('https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/195082517-e783-4cfa-b693-42bb9afbb9ff.png')"></div>
+  <div id="goldOverlay"></div>
+  <div id="sparks"></div>
+  <div class="content">
+    <div class="finalCard parch">
+      <h1>Поздравляем!</h1>
+      <p class="lead">Ты спас школу магии слов!</p>
+      <div id="badgeRow"></div>
+      <p class="skills">Теперь ты умеешь отличать простое предложение от сложного, находить однородные члены, правильно ставить запятые и собирать предложения из частей.</p>
+      <p class="house" id="finalHouse"></p>
+      <p class="lead">Ты — настоящий мастер грамматики!</p>
+      <button class="btn" id="btnRestart" type="button">Начать игру заново</button>
+    </div>
+  </div>
+</section>
+
+<div id="modalBack" hidden>
+  <div id="modal" class="parch">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody" class="dlg"></div>
+    <div id="modalActions"></div>
+  </div>
+</div>
+<div id="fx"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+const gameState={
+  screen:'title', house:null, houseName:'', score:0,
+  steps:[false,false,false,false],
+  a2:false, a3:false, a4:false, a6:false,
+  collected:0, act6Index:0, ghostSpoken:false, trial2:false, trial3:false
+};
+
+const HOUSES={
+  gryffindor:{name:'Гриффиндор',p:'#740001',s:'#D3A625',a:'#EEBA30'},
+  slytherin:{name:'Слизерин',p:'#1A472A',s:'#AAAAAA',a:'#5D5D5D'},
+  ravenclaw:{name:'Когтевран',p:'#0E1A40',s:'#946B2D',a:'#222F5B'},
+  hufflepuff:{name:'Пуффендуй',p:'#ECB939',s:'#372E29',a:'#F0C75E'}
+};
+
+let audioCtx=null;
+function ac(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended')audioCtx.resume(); return audioCtx; }
+function tone(freq,dur,type='sine',vol=.14,slideTo=null){
+  try{ const c=ac(),o=c.createOscillator(),g=c.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,c.currentTime);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,c.currentTime+dur);
+    g.gain.setValueAtTime(vol,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);
+    o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+dur+.05);
+  }catch(e){}
+}
+const sndCorrect=()=>{tone(523.25,.3,'sine',.16);setTimeout(()=>tone(784,.25,'sine',.1),90);};
+const sndWrong  =()=>tone(200,.5,'square',.12);
+const sndFire   =()=>tone(200,.5,'sawtooth',.1,1000);
+const sndSpark  =()=>tone(880,.18,'sine',.08,1320);
+
+let typeTimer=null;
+function speak(text,speaker='Профессор'){
+  const d=$('#dialog'); d.hidden=false; $('#dlgSpeaker').textContent=speaker;
+  const t=$('#dlgText'); t.textContent=''; clearInterval(typeTimer);
+  let i=0; typeTimer=setInterval(()=>{ t.textContent=text.slice(0,++i); if(i>=text.length)clearInterval(typeTimer); },14);
+}
+function hideDialog(){ $('#dialog').hidden=true; clearInterval(typeTimer); }
+
+function updateScore(delta=0){
+  gameState.score+=delta;
+  const el=$('#scoreVal'); el.textContent=gameState.score;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+}
+
+const HUD_SCREENS=['hall','library','common','potions','bridge','restricted','final'];
+const STEP_OF={library:0,common:1,potions:2,restricted:3};
+function showScreen(name){
+  gameState.screen=name;
+  $$('.screen').forEach(s=>s.classList.remove('active'));
+  $('#scr-'+name).classList.add('active');
+  $('#hud').hidden=!HUD_SCREENS.includes(name);
+  if(name!=='hall')hideDialog();
+  $$('.pstep').forEach(p=>{
+    const i=+p.dataset.step;
+    p.classList.toggle('done',gameState.steps[i]);
+    p.classList.toggle('active',STEP_OF[name]===i&&!gameState.steps[i]);
+  });
+  if(name==='restricted'&&!gameState.ghostSpoken){
+    gameState.ghostSpoken=true;
+    speak('Помоги мне! Я забыл, как правильно соединять части предложения. Выбери правильное продолжение и впиши предложение целиком — с запятой, если она нужна, или без неё!','Призрак');
+  }
+  if(name==='final')renderFinal();
+}
+
+function addCandles(boxId,n){
+  const box=$('#'+boxId); if(box.childElementCount)return;
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div'); c.className='candle';
+    c.style.left=(5+Math.random()*90)+'%'; c.style.top=(4+Math.random()*30)+'%';
+    const f=document.createElement('div'); f.className='flame';
+    f.style.animationDelay=(Math.random()*2)+'s'; f.style.animationDuration=(1.8+Math.random()*1.6)+'s';
+    c.appendChild(f); box.appendChild(c);
+  }
+}
+
+function shakeEl(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+$('#btnStart').onclick=()=>showScreen('trial');
+$('#btnTheoryDone').onclick=()=>{ $('#trialPart1').classList.remove('active'); $('#trialPart2').classList.add('active'); };
+
+let selCard=null;
+function initDnd(){
+  $$('.dndCard').forEach(card=>{
+    card.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',card.dataset.def);card.classList.add('sel');});
+    card.addEventListener('dragend',()=>card.classList.remove('sel'));
+    card.addEventListener('click',()=>{
+      if(card.parentElement.classList.contains('dropSlot')){ $('#dndPool').appendChild(card); card.classList.remove('sel'); selCard=null; return; }
+      $$('.dndCard').forEach(c=>c.classList.remove('sel'));
+      selCard=card; card.classList.add('sel');
+    });
+  });
+  $$('.dndZone').forEach(z=>{
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});
+    z.addEventListener('dragleave',()=>z.classList.remove('over'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');
+      const id=e.dataTransfer.getData('text/plain'); placeCard($('#dc'+id),z);});
+    z.addEventListener('click',()=>{ if(selCard){ placeCard(selCard,z); selCard.classList.remove('sel'); selCard=null; } });
+  });
+}
+function placeCard(card,zone){
+  const slot=zone.querySelector('.dropSlot'), old=slot.querySelector('.dndCard');
+  if(old)$('#dndPool').appendChild(old);
+  slot.appendChild(card);
+}
+$('#btnDndCheck').onclick=()=>{
+  let ok=true;
+  $$('.dndZone').forEach(z=>{
+    const c=z.querySelector('.dndCard'), good=c&&c.dataset.def===z.dataset.term;
+    z.classList.remove('good','badZ'); z.classList.add(good?'good':'badZ');
+    if(!good){ok=false;shakeEl(z);}
+  });
+  if(ok){ if(!gameState.trial2){gameState.trial2=true;updateScore(10);sndCorrect();$('#btnToPart3').hidden=false;} }
+  else sndWrong();
+};
+$('#btnToPart3').onclick=()=>{ $('#trialPart2').classList.remove('active'); $('#trialPart3').classList.add('active'); };
+
+$('#btnRulesCheck').onclick=()=>{
+  let ok=true;
+  $$('.ruleRow').forEach(r=>{
+    const need=r.querySelector('input').dataset.c==='1', got=r.querySelector('input').checked;
+    const good=need===got; r.classList.toggle('bad',!good);
+    if(!good){ok=false;shakeEl(r);}
+  });
+  if(ok){ if(!gameState.trial3){gameState.trial3=true;updateScore(10);sndCorrect();$('#btnToHall').hidden=false;} }
+  else sndWrong();
+};
+$('#btnToHall').onclick=()=>{ addCandles('hallCandles',10); showScreen('hall'); };
+
+const tint=$('#hallTint');
+$$('.crest').forEach(cr=>{
+  const h=HOUSES[cr.dataset.house];
+  cr.addEventListener('mouseenter',()=>{ tint.style.background=`linear-gradient(165deg,${h.p},${h.s})`; tint.style.opacity=.32; });
+  cr.addEventListener('mouseleave',()=>{ tint.style.opacity=gameState.house?0.22:0; });
+  cr.addEventListener('click',()=>{
+    if(gameState.house)return;
+    gameState.house=cr.dataset.house; gameState.houseName=h.name;
+    document.body.dataset.house=cr.dataset.house;
+    tint.style.background=`linear-gradient(165deg,${h.p},${h.s})`; tint.style.opacity=.22;
+    sndCorrect();
+    speak(`Добро пожаловать, юный волшебник! Ты попал в ${h.name}. Чтобы стать настоящим мастером магии слов, тебе нужно пройти четыре испытания. Первое задание: найди в библиотеке сложные предложения!`);
+    setTimeout(()=>showScreen('library'),3000);
+  });
+});
+
+const A2=[
+  {t:'Наступила осень, и птицы улетели на юг.',c:1},
+  {t:'Девочка рисовала цветы и раскрашивала их яркими красками.',c:0},
+  {t:'За окном шёл дождь, а ветер срывал листья с деревьев.',c:1},
+  {t:'Мальчик взял рюкзак и пошёл в школу.',c:0},
+  {t:'Когда прозвенел звонок, ученики зашли в класс и сели на свои места.',c:1},
+  {t:'Солнце светило ярко и согревало землю своим теплом.',c:0}
+];
+function renderAct2(){
+  $('#libCards').innerHTML=A2.map((s,i)=>`<button type="button" class="libCard" data-i="${i}"><span class="num">${i+1}</span><span>${s.t}</span></button>`).join('');
+  $$('#libCards .libCard').forEach(c=>c.onclick=()=>{ if(gameState.a2)return; c.classList.toggle('selected'); });
+}
+$('#btnLibCheck').onclick=()=>{
+  if(gameState.a2)return;
+  const sel=$$('#libCards .libCard.selected').map(c=>+c.dataset.i);
+  const need=[0,2,4];
+  const ok=sel.length===need.length&&need.every(i=>sel.includes(i));
+  if(ok){
+    gameState.a2=true; gameState.steps[0]=true; updateScore(25); sndCorrect();
+    $$('#libCards .libCard').forEach(c=>{c.classList.add('locked','good');});
+    $('#btnLibExit').hidden=false;
+    speak('Превосходно! Ты безошибочно находишь сложные предложения. Отправляйся в гостиную — там тебя ждут однородные члены!');
+  }else{
+    sndWrong(); shakeEl($('#libCards'));
+    $$('#libCards .libCard').forEach(c=>{
+      const i=+c.dataset.i, isSel=c.classList.contains('selected');
+      c.classList.toggle('bad',isSel&&!A2[i].c);
+      setTimeout(()=>c.classList.remove('bad'),900);
+    });
+    speak('Не совсем. Вспомни: в сложном предложении две и более грамматические основы.');
+  }
+};
+$('#btnLibExit').onclick=()=>showScreen('common');
+
+const A3=[
+  {w:['Весеннее','солнце','ласково','пригревало','землю','растопило','последние','сугробы','разбудило','ручьи','и','наполнило','воздух','звоном','капели.'],h:[3,5,8,11],c:[4,7]},
+  {w:['В','старом','парке','шумели','вековые','дубы','стройные','берёзы','пушистые','ели','и','кудрявые','клёны.'],h:[5,7,9,12],c:[5,7]},
+  {w:['Бабушка','испекла','к','празднику','румяный','пирог','с','яблоками','сладкие','булочки','с','маком','хрустящие','ватрушки','с','творогом','и','ароматные','печенья','с','шоколадом.'],h:[5,9,13,18],c:[7,11]},
+  {w:['Мы','бродили','по','осеннему','лесу','собирали','грибы','любовались','золотыми','листьями','и','слушали','как','ветер','играет','с','деревьями.'],h:[1,5,7,11],c:[4,6]},
+  {w:['В','аквариуме','золотые','рыбки','и','маленькие','сомики','весело','плавали','ныряли','прятались','в','водорослях','и','гонялись','друг','за','другом.'],h:[3,6,8,9,10,14],c:[8,9]}
+];
+let S3=[];
+function renderAct3(){
+  S3=A3.map(()=>({w:new Set(),g:new Set(),done:false}));
+  $('#sentWrap').innerHTML=A3.map((s,si)=>{
+    let html=`<div class="sent" data-s="${si}"><span class="snum">Предложение ${si+1}</span>`;
+    s.w.forEach((wd,wi)=>{
+      html+=`<span class="word" data-w="${wi}">${wd}</span>`;
+      if(wi<s.w.length-1)html+=`<button type="button" class="gap" data-g="${wi}" aria-label="запятая"></button>`;
+    });
+    return html+'</div>';
+  }).join('');
+  $$('#sentWrap .word').forEach(el=>el.onclick=()=>{
+    const si=+el.closest('.sent').dataset.s, wi=+el.dataset.w, st=S3[si];
+    if(st.done)return;
+    if(st.w.has(wi)){st.w.delete(wi);el.classList.remove('marked');el.querySelector('.markO')?.remove();}
+    else{st.w.add(wi);el.classList.add('marked');const m=document.createElement('span');m.className='markO';m.textContent='О';el.appendChild(m);}
+  });
+  $$('#sentWrap .gap').forEach(el=>el.onclick=()=>{
+    const si=+el.closest('.sent').dataset.s, gi=+el.dataset.g, st=S3[si];
+    if(st.done)return;
+    if(st.g.has(gi)){st.g.delete(gi);el.classList.remove('on');}
+    else{st.g.add(gi);el.classList.add('on');}
+  });
+}
+const setEq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+$('#btnCommonCheck').onclick=()=>{
+  if(gameState.a3)return;
+  let allOk=true;
+  A3.forEach((s,si)=>{
+    const st=S3[si], el=$$('#sentWrap .sent')[si];
+    const ok=setEq(st.w,new Set(s.h))&&setEq(st.g,new Set(s.c));
+    el.classList.remove('err');
+    if(ok){ st.done=true; el.classList.add('done'); }
+    else{
+      allOk=false; void el.offsetWidth; el.classList.add('err');
+      el.querySelectorAll('.word.marked').forEach(w=>{ if(!s.h.includes(+w.dataset.w)){w.classList.add('bad');setTimeout(()=>w.classList.remove('bad'),1000);} });
+      el.querySelectorAll('.gap.on').forEach(g=>{ if(!s.c.includes(+g.dataset.g)){g.classList.add('bad');setTimeout(()=>g.classList.remove('bad'),1000);} });
+    }
+  });
+  if(allOk){
+    gameState.a3=true; gameState.steps[1]=true; updateScore(25); sndCorrect();
+    $('#btnCommonExit').hidden=false;
+    speak('Блестяще! Однородные члены и запятые на своих местах. Перед одиночным союзом «И» запятая не нужна — ты запомнил это как истинный волшебник!');
+  }else{ sndWrong(); speak('Проверь отметки: «О» — только над однородными членами, запятые — между частями перечисления. Перед одиночным «И» запятой нет!'); }
+};
+$('#btnCommonExit').onclick=()=>showScreen('potions');
+
+/* ====== НОВЫЕ ИЗОБРАЖЕНИЯ: МАНДРАГОРА — ОБЫЧНЫЙ КОРЕНЬ, ЯД — КОЛБА С ЗЕЛЁНОЙ ЖИДКОСТЬЮ ====== */
+const IMG={
+  mandrake:'https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/19a6bfe2a-adbf-4fc2-99cc-913fe5681d14.png',
+  phoenix:'https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1030d3881-3f34-4a09-8931-9b8f66200818.png',
+  dragon:'https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/199e11589-f018-4848-b6a0-904ff5587995.png',
+  web:'https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1d75e6b51-9e72-4af6-8720-019970f33ded.png',
+  unicorn:'https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/1e5c511af-c400-40e5-861b-6544634559f1.png',
+  venom:'https://image.qwenlm.ai/public_source/a2852f41-efd1-411c-8a1c-eb1ecb8a864b/15a1bb1bb-a3ea-4ef2-9682-2b9d00e6c54f.png'
+};
+const ING=[
+  {id:'mandrake',name:'Корень мандрагоры',sent:'Я проглядел важное объявление и пропустил увлекательную экскурсию в музей.',ans:'simple'},
+  {id:'phoenix',name:'Слеза феникса',sent:'Мы догадались, что в лесу уже наступила настоящая осень по опавшим листьям.',ans:'complex'},
+  {id:'dragon',name:'Чешуя дракона',sent:'Когда в зале погас свет, зрители замерли в предвкушении начала спектакля.',ans:'complex'},
+  {id:'web',name:'Паутина',sent:'Ветер стих, и на озере появилась зеркальная гладь.',ans:'complex'},
+  {id:'unicorn',name:'Шерсть единорога',sent:'Смелость и решимость помогают преодолевать трудности и достигать целей.',ans:'simple'},
+  {id:'basilisk',name:'Яд василиска',sent:'С этого дня я начал вести дневник наблюдений и записывать свои открытия.',ans:'simple'}
+];
+const SLOTS_POS=[{l:4,t:20},{l:24,t:12},{l:47,t:16},{l:68,t:10},{l:84,t:24},{l:86,t:52},{l:70,t:72},{l:44,t:76},{l:18,t:70},{l:5,t:48}];
+const LIT_R=210, LOCK_R=110;
+const wand=$('#wand'), potScene=$('#potScene');
+
+function renderAct4(){
+  gameState.collected=0;
+  $('#recipeList').innerHTML=ING.map(i=>`<li data-id="${i.id}">${i.name}</li>`).join('');
+  $$('#potScene .slot').forEach(s=>s.remove());
+  const pool=[...ING.map(i=>({ing:i})),{ing:null},{ing:null},{ing:null},{ing:null}].sort(()=>Math.random()-.5);
+  pool.forEach((p,idx)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='slot';
+    b.style.left=SLOTS_POS[idx].l+'%'; b.style.top=SLOTS_POS[idx].t+'%';
+    if(p.ing){ b.dataset.ing=p.ing.id; b.innerHTML=`<img src="${IMG[p.ing.id]}" alt="${p.ing.name}">`; }
+    else b.innerHTML='<span class="qmark">?</span>';
+    b.onclick=()=>onSlot(b,p.ing);
+    potScene.appendChild(b);
+  });
+  wand.style.opacity=0;
+}
+
+function wandMove(cx,cy){
+  const r=potScene.getBoundingClientRect();
+  wand.style.opacity=1;
+  wand.style.transform=`translate(${cx-r.left-66}px,${cy-r.top-18}px)`;
+  $$('#potScene .slot').forEach(s=>{
+    if(s.classList.contains('collected'))return;
+    const sr=s.getBoundingClientRect();
+    const d=Math.hypot(sr.left+sr.width/2-cx, sr.top+sr.height/2-cy);
+    const revealed=s.classList.contains('revealed');
+    if(d<LOCK_R){
+      if(!revealed){ s.classList.add('revealed','glow'); sndSpark(); setTimeout(()=>s.classList.remove('glow'),1200); }
+      s.style.opacity=1; s.classList.add('lit');
+    }else if(revealed){
+      s.style.opacity=1;
+    }else{
+      const vis=Math.max(0,Math.min(.95,(LIT_R-d)/LIT_R));
+      s.style.opacity=vis.toFixed(2);
+      s.classList.toggle('lit',vis>.45);
+    }
+  });
+}
+potScene.addEventListener('pointermove',e=>wandMove(e.clientX,e.clientY));
+potScene.addEventListener('pointerdown',e=>wandMove(e.clientX,e.clientY));
+potScene.addEventListener('pointerleave',()=>{
+  wand.style.opacity=0;
+  $$('#potScene .slot').forEach(s=>{
+    if(!s.classList.contains('revealed')&&!s.classList.contains('collected')){ s.style.opacity=0; s.classList.remove('lit'); }
+  });
+});
+
+function onSlot(el,ing){
+  if(gameState.a4)return;
+  el.classList.add('revealed'); el.style.opacity=1;
+  if(!ing){ openModal('Пусто','Здесь только пыль и старые пергаменты...','',[{t:'Искать дальше',cb:closeModal}]); return; }
+  openModal(ing.name,`«${ing.sent}»<br><br>Определи это предложение:`,ing,[
+    {t:'Простое',cb:()=>answerIng('simple',el,ing)},
+    {t:'Сложное',cb:()=>answerIng('complex',el,ing)}
+  ]);
+}
+function answerIng(choice,el,ing){
+  closeModal();
+  if(choice===ing.ans){
+    sndFire(); flyParticles(el);
+    el.classList.add('collected'); el.classList.remove('revealed','lit');
+    $(`#recipeList li[data-id="${ing.id}"]`).classList.add('got');
+    gameState.collected++;
+    if(gameState.collected===6&&!gameState.a4){
+      gameState.a4=true; gameState.steps[2]=true; updateScore(60);
+      setTimeout(()=>{ $('#btnPotExit').hidden=false; speak('Невероятно! Все ингредиенты собраны — зелье «Грамматическая точность» готово. Вернись в гостиную!'); },900);
+    }
+  }else{
+    sndWrong(); shakeEl($('#scr-potions'));
+    speak('Увы, неверно! Сосчитай грамматические основы в предложении на этикетке, прежде чем брать ингредиент.');
+  }
+}
+$('#btnPotExit').onclick=()=>showScreen('bridge');
+
+function flyParticles(fromEl){
+  const fx=$('#fx'), to=$('#recipe').getBoundingClientRect(), s=fromEl.getBoundingClientRect();
+  const tx=to.left+to.width/2, ty=to.top+to.height/2, sx=s.left+s.width/2, sy=s.top+s.height/2;
+  const accent=getComputedStyle(document.body).getPropertyValue('--h-accent').trim()||'#EEBA30';
+  const colors=['#EEBA30','#D3A625','#9fe3ae','#fff6d8',accent];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div'); p.className='pt';
+    const col=colors[i%colors.length]; p.style.background=col; p.style.color=col;
+    fx.appendChild(p);
+    const dur=650+Math.random()*500, t0=performance.now()+Math.random()*140;
+    const arc=(30+Math.random()*90)*(Math.random()<.5?-1:1);
+    (function step(now){
+      const t=(now-t0)/dur;
+      if(t<0){requestAnimationFrame(step);return;}
+      if(t>=1){p.remove();return;}
+      const x=sx+(tx-sx)*t, y=sy+(ty-sy)*t-Math.sin(Math.PI*t)*arc;
+      p.style.transform=`translate(${x}px,${y}px) scale(${1-t*.5})`;
+      p.style.opacity=t<.15?t/.15:1-t;
+      requestAnimationFrame(step);
+    })(performance.now());
+  }
+}
+
+function openModal(title,body,data,actions){
+  $('#modalTitle').textContent=title; $('#modalBody').innerHTML=body;
+  const box=$('#modalActions'); box.innerHTML='';
+  actions.forEach(a=>{
+    const b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent=a.t;
+    b.onclick=a.cb; box.appendChild(b);
+  });
+  $('#modalBack').hidden=false;
+}
+function closeModal(){ $('#modalBack').hidden=true; }
+
+$('#btnToRestricted').onclick=()=>{ addCandles('restCandles',7); showScreen('restricted'); };
+
+const A6=[
+  {start:'Наступила осень и птицы улетели на юг...',
+   opts:[{t:'...а ветер срывал жёлтые и красные листья с деревьев.',ok:1},{t:'...и наступил холод и пошёл снег.',ok:0},{t:'...но дети пошли в школу и сели за парты.',ok:0}],
+   noComma:'Наступила осень и птицы улетели на юг а ветер срывал жёлтые и красные листья с деревьев.',
+   answer:'Наступила осень, и птицы улетели на юг, а ветер срывал жёлтые и красные листья с деревьев.'},
+  {start:'Ветер подул и сорвал с деревьев последние листья...',
+   opts:[{t:'...а дворник долго и упорно сметал их в кучи.',ok:1},{t:'...и дождь полил и затопил улицы.',ok:0},{t:'...но солнце светило и грело землю.',ok:0}],
+   noComma:'Ветер подул и сорвал с деревьев последние листья а дворник долго и упорно сметал их в кучи.',
+   answer:'Ветер подул и сорвал с деревьев последние листья, а дворник долго и упорно сметал их в кучи.'},
+  {start:'Мама испекла пирог и дети прибежали на кухню...',
+   opts:[{t:'...но пирог оказался горячим.',ok:1},{t:'...а папа открыл окно и проветрил комнату.',ok:0},{t:'...и бабушка пришла и принесла подарки.',ok:0}],
+   noComma:'Мама испекла пирог и дети прибежали на кухню но пирог оказался горячим.',
+   answer:'Мама испекла пирог, и дети прибежали на кухню, но пирог оказался горячим.'},
+  {start:'Зажглись звёзды и наступила тихая ночь...',
+   opts:[{t:'...а в лесу завыли волки и заухала сова.',ok:1},{t:'...и город заснул и стихли все звуки.',ok:0},{t:'...но месяц выглянул и осветил поля.',ok:0}],
+   noComma:'Зажглись звёзды и наступила тихая ночь а в лесу завыли волки и заухала сова.',
+   answer:'Зажглись звёзды, и наступила тихая ночь, а в лесу завыли волки, и заухала сова.'},
+  {start:'Грянул гром и хлынул проливной дождь...',
+   opts:[{t:'...а молнии сверкали и освещали тёмное небо.',ok:1},{t:'...и ветер стих и выглянуло солнце.',ok:0},{t:'...но дети выбежали и стали прыгать по лужам.',ok:0}],
+   noComma:'Грянул гром и хлынул проливной дождь а молнии сверкали и освещали тёмное небо.',
+   answer:'Грянул гром, и хлынул проливной дождь, а молнии сверкали и освещали тёмное небо.'},
+  {start:'Пришла зима и выпал пушистый снег...',
+   opts:[{t:'...а ребята лепили снеговиков и играли в снежки.',ok:1},{t:'...и солнце пригрело и зацвели яблони.',ok:0},{t:'...но птицы свили гнёзда и запели песни.',ok:0}],
+   noComma:'Пришла зима и выпал пушистый снег а ребята лепили снеговиков и играли в снежки.',
+   answer:'Пришла зима, и выпал пушистый снег, а ребята лепили снеговиков и играли в снежки.'}
+];
+const norm=s=>s.toLowerCase().replace(/[^а-яё,]/g,'');
+function renderAct6(){ gameState.act6Index=0; renderTask(); }
+function renderTask(){
+  const t=A6[gameState.act6Index], box=$('#taskBox');
+  const opts=t.opts.map(o=>({...o})).sort(()=>Math.random()-.5);
+  box.innerHTML=`
+    <div class="taskHead">ЗАДАНИЕ ${gameState.act6Index+1} ИЗ ${A6.length}</div>
+    <div class="taskStart">Дано: ${t.start} Продолжи предложение:</div>
+    <div class="opts">${opts.map((o,i)=>`<button type="button" class="optBtn" data-i="${i}">${'АБВ'[i]}) ${o.t}</button>`).join('')}</div>
+    <div class="compose" hidden>
+      <p>Впиши предложение целиком и расставь запятые там, где они нужны. Порядок слов не меняй.</p>
+      <textarea id="tInput"></textarea>
+      <button type="button" class="btn" id="tCheck">Проверить запятые</button>
+      <div id="tFeedback"></div>
+    </div>
+    <button type="button" class="btn pulse" id="tNext" hidden>${gameState.act6Index===A6.length-1?'Завершить испытание':'Следующее задание'}</button>`;
+  box.querySelectorAll('.optBtn').forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.i];
+    if(o.ok){
+      b.classList.add('ok'); sndCorrect();
+      box.querySelectorAll('.optBtn').forEach(x=>x.disabled=true);
+      box.querySelector('.compose').hidden=false;
+      $('#tInput').value=t.noComma;
+      $('#tFeedback').textContent='Теперь расставь запятые в поле выше и нажми «Проверить запятые».';
+    }else{
+      b.classList.add('bad'); b.disabled=true; sndWrong(); shakeEl(box);
+      const f=box.querySelector('#tFeedback')||document.createElement('div');
+      f.id='tFeedback'; f.className='bad';
+      f.textContent='Неправильно! Это сложное предложение — запятая нужна между его частями! Выбери логичное продолжение.';
+      if(!box.contains(f))box.appendChild(f);
+    }
+  });
+  box.querySelector('#tCheck').onclick=()=>{
+    const val=$('#tInput').value;
+    if(norm(val)===norm(t.answer)){
+      sndCorrect(); updateScore(10);
+      const f=$('#tFeedback'); f.className='ok';
+      f.textContent='Правильно! Это сложное предложение: запятые верно разделяют его части, а перед одиночным «И» при однородных членах запятой нет.';
+      $('#tInput').disabled=true; box.querySelector('#tCheck').disabled=true;
+      $('#tNext').hidden=false;
+    }else{
+      sndWrong(); shakeEl($('#tInput'));
+      const f=$('#tFeedback'); f.className='bad';
+      f.textContent='Запятые стоят неверно. Помни: между частями сложного предложения запятая нужна, а перед одиночным «И» при однородных членах — нет.';
+    }
+  };
+  box.querySelector('#tNext').onclick=()=>{
+    if(gameState.act6Index<A6.length-1){ gameState.act6Index++; renderTask(); }
+    else{
+      gameState.a6=true; gameState.steps[3]=true;
+      $('#btnFinish').hidden=false; $('#taskBox').style.display='none';
+      speak('Спасибо, юный мастер! Я снова вспомнил правила постановки запятых!','Призрак');
+    }
+  };
+}
+$('#btnFinish').onclick=()=>showScreen('final');
+
+const BADGES=[
+  {n:'Библиотека',svg:'<svg viewBox="0 0 24 24"><path d="M4 4.5C6.7 3.2 9.8 3.4 12 5c2.2-1.6 5.3-1.8 8-.5v14.6c-2.7-1.3-5.8-1.1-8 .5-2.2-1.6-5.3-1.8-8-.5V4.5z"/></svg>'},
+  {n:'Гостиная',svg:'<svg viewBox="0 0 24 24"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3.5-2-5-.5 1-1.5 1.5-1.5 1.5C13.5 7 13 4 12 2z"/></svg>'},
+  {n:'Зельеварение',svg:'<svg viewBox="0 0 24 24"><path d="M4 5h16v2h-1c0 7-2.6 12-7 12S5 14 5 7H4V5z"/></svg>'},
+  {n:'Запретная секция',svg:'<svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v11l2.5-2 2.5 2 2-2 2 2 2.5-2 2.5 2V10a7 7 0 0 0-7-7z"/></svg>'}
+];
+function renderFinal(){
+  $('#finalHouse').textContent=`Твой факультет ${gameState.houseName||'Хогвартс'} получает ${gameState.score} очков!`;
+  $('#badgeRow').innerHTML=BADGES.map(b=>`<div class="badge">${b.svg}<span>${b.n}</span></div>`).join('');
+  const sp=$('#sparks'); sp.innerHTML='';
+  for(let i=0;i<48;i++){
+    const s=document.createElement('i');
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3.2)+'s';
+    s.style.animationDuration=(2.6+Math.random()*2.6)+'s';
+    const sz=3+Math.random()*4; s.style.width=s.style.height=sz+'px';
+    sp.appendChild(s);
+  }
+  sndCorrect();
+}
+
+$('#btnRestart').onclick=()=>{
+  Object.assign(gameState,{house:null,houseName:'',score:0,steps:[false,false,false,false],a2:false,a3:false,a4:false,a6:false,collected:0,act6Index:0,ghostSpoken:false,trial2:false,trial3:false});
+  document.body.removeAttribute('data-house');
+  $('#scoreVal').textContent='0';
+  ['btnToPart3','btnToHall','btnLibExit','btnCommonExit','btnPotExit','btnFinish'].forEach(id=>$('#'+id).hidden=true);
+  $('#taskBox').style.display='';
+  $$('.dndZone .dropSlot').forEach(s=>s.innerHTML=''); $$('.dndCard').forEach(c=>{c.classList.remove('sel');$('#dndPool').appendChild(c);});
+  $$('.dndZone').forEach(z=>z.classList.remove('good','badZ'));
+  $$('.ruleRow').forEach(r=>{r.classList.remove('bad');r.querySelector('input').checked=false;});
+  $('#trialPart3').classList.remove('active'); $('#trialPart2').classList.remove('active'); $('#trialPart1').classList.add('active');
+  renderAct2(); renderAct3(); renderAct4(); renderAct6();
+  hideDialog(); showScreen('title');
+};
+
+initDnd(); renderAct2(); renderAct3(); renderAct4(); renderAct6();
+</script>
+</body>
+</html>
